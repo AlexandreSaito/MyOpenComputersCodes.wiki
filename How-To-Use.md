@@ -50,6 +50,61 @@ Move o robo até o local desejado no eixo Z.
 
 Move o robo até o local desejado, tentando mover na ordem X, Y e Z respectivamente.
 
-_Caso falhe da primeira vez ele tentará novamente após se mover em algum dos outros eixos_
+_Caso falhe da primeira vez ele tentará novamente após se mover em algum dos outros eixos._
 
 ## Inventory
+> Para usar isto você precisa instalar: Inventory Controller.
+
+> No geral os "side"s aceitos são: up, down, front.
+
+* `GetOwnItemInfo(slotIndex: number)`
+
+Wrapper para `getStackInInternalSlot`.
+
+* `GetItemInfo(side: number | sidesAPI, slotIndex: number)`
+
+Wrapper para `getStackInSlot`.
+
+* `GetOwnQuantityOf(itemName: string[, slotIndex: number])`
+
+Busca quantidade de um item especifico no inventario interno. Se `slotIndex` informado retorna apenas do slot informado.
+
+* `GetQuantityOf(side: number | sidesAPI, itemName: string[, slotIndex: number])`
+
+Busca quantidade de um item especifico no inventario na direção especificada. Se `slotIndex` informado retorna apenas do slot informado.
+
+* `GetOwnFirstSlotOf(itemName: string)`
+
+Busca o primeiro slot do item especificado no inventario interno.
+
+* ` GetFirstSlotOf(side, itemName)`
+
+Busca o primeiro slot do item especificado no inventario especificado.
+
+* `SuckItemFromInventory(side: number | sidesAPI, itemName: string, quantity: number)`
+
+Tenta coletar certa quantidade de itens do inventário.
+
+_Retorna quantidade de itens coletados._
+
+* `DropItem(side: number | sidesAPI, itemName: string[, quantity: number])`
+
+Seleciona e dropa o item especificado. Caso não informe a quantidade será 1.
+
+_Retorna `true` caso dropado com sucesso._
+
+* `SelectItem(itemName: string)`
+
+Seleciona o item especificado.
+
+_Retorna `true` caso selecionado com sucesso._
+
+* `PlaceItem(side: number | sidesAPI, itemName: string)`
+
+Coloca o item especificado.
+
+_Retorna `true` caso colocado com sucesso._
+
+* `PlaceSelected(side: number | sidesAPI)`
+
+Coloca o item selecionado.
